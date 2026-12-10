@@ -33,6 +33,10 @@ public class MonsterTweaker implements ITweaker {
             LaunchClassLoader classLoader
     ) {
         MonsterClient.initialize();
+
+        classLoader.registerTransformer(
+                "com.monsterclient.bootstrap.MonsterClassTransformer"
+        );
     }
 
     @Override
