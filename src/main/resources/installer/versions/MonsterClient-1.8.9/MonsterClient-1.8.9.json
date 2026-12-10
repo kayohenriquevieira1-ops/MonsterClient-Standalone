@@ -1,0 +1,21 @@
+
+{
+  "id": "MonsterClient-1.8.9",
+  "inheritsFrom": "1.8.9",
+  "time": "2026-12-10T00:00:00+00:00",
+  "releaseTime": "2026-12-10T00:00:00+00:00",
+  "type": "release",
+  "mainClass": "net.minecraft.launchwrapper.Launch",
+  "minecraftArguments": "--tweakClass com.monsterclient.bootstrap.MonsterTweaker",
+  "libraries": [
+    {
+      "name": "com.monsterclient:MonsterClient-Standalone:0.1.0",
+      "downloads": {
+        "artifact": {
+          "path": "com/monsterclient/MonsterClient-Standalone/0.1.0/MonsterClient-Standalone-0.1.0.jar",
+          "url": "https://github.com/kayohenriquevieira1-ops/MonsterClient-Standalone/releases/download/v0.1.0/MonsterClient-Standalone-0.1.0.jar"
+        }
+      }
+    }
+  ]
+}
