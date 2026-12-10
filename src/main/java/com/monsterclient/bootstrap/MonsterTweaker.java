@@ -27,6 +27,21 @@ public class MonsterTweaker implements ITweaker {
             launchArguments.addAll(args);
         }
 
+        addOptionIfMissing(
+                "--version",
+                profile != null ? profile : "1.8.9"
+        );
+
+        addOptionIfMissing(
+                "--gameDir",
+                gameDir != null ? gameDir.getAbsolutePath() : "."
+        );
+
+        addOptionIfMissing(
+                "--assetsDir",
+                assetsDir != null ? assetsDir.getAbsolutePath() : "assets"
+        );
+
         System.out.println(
                 "[Monster Client] Argumentos recebidos: " + launchArguments
         );
@@ -40,13 +55,18 @@ public class MonsterTweaker implements ITweaker {
         );
     }
 
+    private void addOptionIfMissing(String option, String value) {
+        if (!launchArguments.contains(option)) {
+            launchArguments.add(option);
+            launchArguments.add(value);
+        }
+    }
+
     @Override
     public void injectIntoClassLoader(
             LaunchClassLoader classLoader
     ) {
-        System.out.println(
-                "[Monster Client] Inicializando..."
-        );
+        System.out.println("[Monster Client] Inicializando...");
 
         MonsterClient.initialize();
 
@@ -66,7 +86,6 @@ public class MonsterTweaker implements ITweaker {
 
     @Override
     public String[] getLaunchArguments() {
-
         System.out.println(
                 "[Monster Client] Argumentos enviados ao Minecraft: "
                         + launchArguments
