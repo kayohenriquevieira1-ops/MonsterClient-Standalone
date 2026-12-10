@@ -26,6 +26,7 @@ repositories {
 dependencies {
     implementation 'com.google.code.gson:gson:2.8.9'
     compileOnly 'org.spongepowered:mixin:0.8.5'
+    compileOnly 'net.minecraft:launchwrapper:1.12'
 }
 
 tasks.withType(JavaCompile).configureEach {
