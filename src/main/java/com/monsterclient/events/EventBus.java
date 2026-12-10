@@ -8,25 +8,21 @@ import java.util.Map;
 
 public final class EventBus {
 
-    public interface Listener<T> {
-        void onEvent(T event);
-    }
-
-    private final Map<Class<?>, List<Listener<?>>> listeners =
-            new HashMap<Class<?>, List<Listener<?>>>();
+    private final Map<Class<?>, List<EventListener<?>>> listeners =
+            new HashMap<Class<?>, List<EventListener<?>>>();
 
     public synchronized <T> void register(
             Class<T> eventType,
-            Listener<T> listener
+            EventListener<? super T> listener
     ) {
         if (eventType == null || listener == null) {
             return;
         }
 
-        List<Listener<?>> registered = listeners.get(eventType);
+        List<EventListener<?>> registered = listeners.get(eventType);
 
         if (registered == null) {
-            registered = new ArrayList<Listener<?>>();
+            registered = new ArrayList<EventListener<?>>();
             listeners.put(eventType, registered);
         }
 
@@ -37,13 +33,13 @@ public final class EventBus {
 
     public synchronized <T> void unregister(
             Class<T> eventType,
-            Listener<T> listener
+            EventListener<? super T> listener
     ) {
         if (eventType == null || listener == null) {
             return;
         }
 
-        List<Listener<?>> registered = listeners.get(eventType);
+        List<EventListener<?>> registered = listeners.get(eventType);
 
         if (registered != null) {
             registered.remove(listener);
@@ -54,35 +50,36 @@ public final class EventBus {
         }
     }
 
-    public <T> void post(T event) {
+    public void post(Object event) {
         if (event == null) {
             return;
         }
 
-        List<Listener<?>> registered;
+        List<EventListener<?>> registered =
+                new ArrayList<EventListener<?>>();
 
         synchronized (this) {
-            List<Listener<?>> current = listeners.get(event.getClass());
+            for (Map.Entry<Class<?>, List<EventListener<?>>> entry
+                    : listeners.entrySet()) {
 
-            if (current == null || current.isEmpty()) {
-                return;
+                if (entry.getKey().isAssignableFrom(event.getClass())) {
+                    registered.addAll(entry.getValue());
+                }
             }
-
-            registered = new ArrayList<Listener<?>>(current);
         }
 
-        for (Listener<?> listener : registered) {
+        for (EventListener<?> listener : registered) {
             dispatch(listener, event);
         }
     }
 
     @SuppressWarnings("unchecked")
-    private <T> void dispatch(Listener<?> listener, T event) {
-        ((Listener<T>) listener).onEvent(event);
+    private void dispatch(EventListener<?> listener, Object event) {
+        ((EventListener<Object>) listener).onEvent(event);
     }
 
     public synchronized int getListenerCount(Class<?> eventType) {
-        List<Listener<?>> registered = listeners.get(eventType);
+        List<EventListener<?>> registered = listeners.get(eventType);
         return registered == null ? 0 : registered.size();
     }
 
