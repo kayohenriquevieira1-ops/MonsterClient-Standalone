@@ -56,13 +56,32 @@ processResources {
     }
 }
 
-tasks.register('copyClientArtifacts', Copy) {
+def installerRoot = layout.buildDirectory.dir('release/install-root')
+
+tasks.register('preparePojavInstaller', Copy) {
     dependsOn jar
-    from jar.archiveFile
-    into layout.buildDirectory.dir('release')
+
+    into installerRoot
+
+    from(jar.archiveFile) {
+        into 'libraries/com/monsterclient/MonsterClient-Standalone/0.1.0'
+    }
+
+    from('src/main/resources/installer/versions/MonsterClient-1.8.9') {
+        into 'versions/MonsterClient-1.8.9'
+    }
+}
+
+tasks.register('pojavInstallerZip', Zip) {
+    dependsOn tasks.named('preparePojavInstaller')
+
+    from installerRoot
+
+    destinationDirectory = layout.buildDirectory.dir('release')
+    archiveFileName = 'MonsterClient-Standalone-0.1.0-Pojav.zip'
 }
 
 tasks.register('releaseClient') {
     dependsOn build
-    dependsOn copyClientArtifacts
+    dependsOn tasks.named('pojavInstallerZip')
 }
