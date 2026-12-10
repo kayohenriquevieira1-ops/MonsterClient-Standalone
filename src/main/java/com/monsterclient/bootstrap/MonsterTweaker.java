@@ -1,3 +1,4 @@
+
 package com.monsterclient.bootstrap;
 
 import com.monsterclient.MonsterClient;
@@ -5,9 +6,13 @@ import net.minecraft.launchwrapper.ITweaker;
 import net.minecraft.launchwrapper.LaunchClassLoader;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 
 public class MonsterTweaker implements ITweaker {
+
+    private List<String> launchArguments =
+            new ArrayList<String>();
 
     @Override
     public void acceptOptions(
@@ -16,10 +21,17 @@ public class MonsterTweaker implements ITweaker {
             File assetsDir,
             String profile
     ) {
+        launchArguments.clear();
+
+        if (args != null) {
+            launchArguments.addAll(args);
+        }
     }
 
     @Override
-    public void injectIntoClassLoader(LaunchClassLoader classLoader) {
+    public void injectIntoClassLoader(
+            LaunchClassLoader classLoader
+    ) {
         MonsterClient.initialize();
     }
 
@@ -30,6 +42,6 @@ public class MonsterTweaker implements ITweaker {
 
     @Override
     public String[] getLaunchArguments() {
-        return new String[0];
+        return launchArguments.toArray(new String[0]);
     }
 }
