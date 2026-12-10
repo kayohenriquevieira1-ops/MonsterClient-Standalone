@@ -11,7 +11,7 @@ import java.util.List;
 
 public class MonsterTweaker implements ITweaker {
 
-    private List<String> launchArguments =
+    private final List<String> launchArguments =
             new ArrayList<String>();
 
     @Override
@@ -26,16 +26,36 @@ public class MonsterTweaker implements ITweaker {
         if (args != null) {
             launchArguments.addAll(args);
         }
+
+        System.out.println(
+                "[Monster Client] Argumentos recebidos: " + launchArguments
+        );
+
+        System.out.println(
+                "[Monster Client] Perfil: " + profile
+        );
+
+        System.out.println(
+                "[Monster Client] Pasta do jogo: " + gameDir
+        );
     }
 
     @Override
     public void injectIntoClassLoader(
             LaunchClassLoader classLoader
     ) {
+        System.out.println(
+                "[Monster Client] Inicializando..."
+        );
+
         MonsterClient.initialize();
 
         classLoader.registerTransformer(
                 "com.monsterclient.bootstrap.MonsterClassTransformer"
+        );
+
+        System.out.println(
+                "[Monster Client] Transformer registrado!"
         );
     }
 
@@ -46,6 +66,12 @@ public class MonsterTweaker implements ITweaker {
 
     @Override
     public String[] getLaunchArguments() {
+
+        System.out.println(
+                "[Monster Client] Argumentos enviados ao Minecraft: "
+                        + launchArguments
+        );
+
         return launchArguments.toArray(new String[0]);
     }
 }
