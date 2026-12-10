@@ -1,7 +1,9 @@
 
 package com.monsterclient.modules;
 
-public abstract class Module {
+import com.monsterclient.events.EventListener;
+
+public abstract class Module implements EventListener<Object> {
 
     public enum Category {
         COMBAT,
@@ -57,6 +59,10 @@ public abstract class Module {
     }
 
     public void onUpdate() {
+    }
+
+    @Override
+    public void onEvent(Object event) {
     }
 
     public String getName() {
