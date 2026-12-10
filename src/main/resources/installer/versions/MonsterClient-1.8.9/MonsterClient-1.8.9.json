@@ -6,8 +6,26 @@
   "releaseTime": "2026-12-10T00:00:00+00:00",
   "type": "release",
   "mainClass": "net.minecraft.launchwrapper.Launch",
-  "minecraftArguments": "--tweakClass com.monsterclient.bootstrap.MonsterTweaker",
+  "minecraftArguments": "--username ${auth_player_name} --version 1.8.9 --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userProperties ${user_properties} --userType ${user_type} --tweakClass com.monsterclient.bootstrap.MonsterTweaker",
   "libraries": [
+    {
+      "name": "net.minecraft:launchwrapper:1.12",
+      "downloads": {
+        "artifact": {
+          "path": "net/minecraft/launchwrapper/1.12/launchwrapper-1.12.jar",
+          "url": "https://libraries.minecraft.net/net/minecraft/launchwrapper/1.12/launchwrapper-1.12.jar"
+        }
+      }
+    },
+    {
+      "name": "org.ow2.asm:asm-all:5.0.3",
+      "downloads": {
+        "artifact": {
+          "path": "org/ow2/asm/asm-all/5.0.3/asm-all-5.0.3.jar",
+          "url": "https://libraries.minecraft.net/org/ow2/asm/asm-all/5.0.3/asm-all-5.0.3.jar"
+        }
+      }
+    },
     {
       "name": "com.monsterclient:MonsterClient-Standalone:0.1.0",
       "downloads": {
