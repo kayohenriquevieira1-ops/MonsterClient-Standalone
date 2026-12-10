@@ -1,0 +1,66 @@
+
+plugins {
+    id 'java'
+}
+
+group = 'com.monsterclient'
+version = '0.1.0'
+
+archivesBaseName = 'MonsterClient-Standalone'
+
+sourceCompatibility = JavaVersion.VERSION_1_8
+targetCompatibility = JavaVersion.VERSION_1_8
+
+repositories {
+    mavenCentral()
+
+    maven {
+        url = 'https://libraries.minecraft.net'
+    }
+
+    maven {
+        url = 'https://repo.spongepowered.org/maven'
+    }
+}
+
+dependencies {
+    implementation 'com.google.code.gson:gson:2.8.9'
+    compileOnly 'org.spongepowered:mixin:0.8.5'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 8
+}
+
+jar {
+    archiveClassifier = ''
+
+    manifest {
+        attributes(
+            'Implementation-Title': 'Monster Client Standalone',
+            'Implementation-Version': project.version,
+            'Built-For-Minecraft': '1.8.9',
+            'Target-Java-Version': '8'
+        )
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+
+    filesMatching('mcmod.info') {
+        expand 'version': project.version
+    }
+}
+
+tasks.register('copyClientArtifacts', Copy) {
+    dependsOn jar
+    from jar.archiveFile
+    into layout.buildDirectory.dir('release')
+}
+
+tasks.register('releaseClient') {
+    dependsOn build
+    dependsOn copyClientArtifacts
+}
