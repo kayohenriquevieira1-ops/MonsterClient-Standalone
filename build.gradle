@@ -30,7 +30,8 @@ dependencies {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.release = 8
+    sourceCompatibility = '1.8'
+    targetCompatibility = '1.8'
 }
 
 jar {
