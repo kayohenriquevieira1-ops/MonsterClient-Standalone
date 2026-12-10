@@ -1,6 +1,7 @@
 
 package com.monsterclient.modules;
 
+import com.monsterclient.MonsterClient;
 import com.monsterclient.events.EventListener;
 
 public abstract class Module implements EventListener<Object> {
@@ -46,8 +47,10 @@ public abstract class Module implements EventListener<Object> {
         this.enabled = enabled;
 
         if (enabled) {
+            MonsterClient.getEventBus().register(Object.class, this);
             onEnable();
         } else {
+            MonsterClient.getEventBus().unregister(Object.class, this);
             onDisable();
         }
     }
