@@ -1,5 +1,6 @@
 package com.monsterclient.bootstrap;
 
+import com.monsterclient.MonsterClient;
 import net.minecraft.launchwrapper.ITweaker;
 import net.minecraft.launchwrapper.LaunchClassLoader;
 
@@ -19,7 +20,7 @@ public class MonsterTweaker implements ITweaker {
 
     @Override
     public void injectIntoClassLoader(LaunchClassLoader classLoader) {
-        System.out.println("[Monster Client] Bootstrap iniciado!");
+        MonsterClient.initialize();
     }
 
     @Override
