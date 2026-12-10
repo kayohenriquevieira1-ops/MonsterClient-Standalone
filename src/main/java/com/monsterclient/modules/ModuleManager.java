@@ -7,7 +7,8 @@ import java.util.List;
 
 public final class ModuleManager {
 
-    private final List<Module> modules = new ArrayList<Module>();
+    private final List<Module> modules =
+            new ArrayList<Module>();
 
     public void register(Module module) {
         if (module == null || getModule(module.getName()) != null) {
@@ -15,6 +16,17 @@ public final class ModuleManager {
         }
 
         modules.add(module);
+    }
+
+    public void unregister(String name) {
+        Module module = getModule(name);
+
+        if (module == null) {
+            return;
+        }
+
+        module.setEnabled(false);
+        modules.remove(module);
     }
 
     public Module getModule(String name) {
@@ -35,8 +47,11 @@ public final class ModuleManager {
         return Collections.unmodifiableList(modules);
     }
 
-    public List<Module> getModulesByCategory(Module.Category category) {
-        List<Module> result = new ArrayList<Module>();
+    public List<Module> getModulesByCategory(
+            Module.Category category
+    ) {
+        List<Module> result =
+                new ArrayList<Module>();
 
         for (Module module : modules) {
             if (module.getCategory() == category) {
@@ -47,6 +62,12 @@ public final class ModuleManager {
         return result;
     }
 
+    public void setAllEnabled(boolean enabled) {
+        for (Module module : modules) {
+            module.setEnabled(enabled);
+        }
+    }
+
     public void onUpdate() {
         for (Module module : modules) {
             if (module.isEnabled()) {
@@ -55,9 +76,11 @@ public final class ModuleManager {
         }
     }
 
+    public void enableAll() {
+        setAllEnabled(true);
+    }
+
     public void disableAll() {
-        for (Module module : modules) {
-            module.setEnabled(false);
-        }
+        setAllEnabled(false);
     }
 }
